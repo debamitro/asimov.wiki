@@ -60,4 +60,10 @@ The code for this part is present in [src/vs/workbench/contrib/asimov/electron-m
 				await this.fileService.writeFile(pdfUri, VSBuffer.wrap(pdfBuffer));
 ```
 
-Note the dynamic import of playwright. This is done to avoid increasing the size of the Asimov installation. However, this imposes a runtime dependency on the particular playwright version. 
+Note the dynamic import of playwright. This is done to avoid increasing the size of the Asimov installation. However, this imposes a runtime dependency on the particular playwright version. Which practically means that the path where playwright executables are kept needs to have the same Chromium executable as the one Asimov was built against. On MacOS, the path is
+
+```
+$HOME/Library/Caches/ms-playwright/chromium-<version-number>
+```
+
+Ideally this version dependency should go away.
